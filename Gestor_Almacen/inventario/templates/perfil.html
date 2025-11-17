@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Mi Perfil{% endblock %}
+
+{% block sub_title %}Mi Perfil de Usuario{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Información Principal -->
+    <div class="glass-effect rounded-2xl p-6 card-hover">
+        <div class="flex items-center space-x-4 mb-6">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center text-white text-3xl font-bold shadow-xl">
+                {{ user.nombres|first }}{{ user.apellidos|first }}
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold text-gray-800">{{ user.get_full_name }}</h3>
+                <p class="text-gray-500 font-medium">@{{ user.username }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Grid de Información -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Datos Personales -->
+        <div class="glass-effect rounded-2xl p-6 card-hover">
+            <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="text-2xl mr-2">📋</span> Datos Personales
+            </h4>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-3">
+                    <p class="text-sm text-gray-500 font-medium">Cédula</p>
+                    <p class="text-gray-800 font-semibold">{{ user.cedula }}</p>
+                </div>
+                <div class="border-b border-gray-200 pb-3">
+                    <p class="text-sm text-gray-500 font-medium">Nombres</p>
+                    <p class="text-gray-800 font-semibold">{{ user.nombres }}</p>
+                </div>
+                <div class="border-b border-gray-200 pb-3">
+                    <p class="text-sm text-gray-500 font-medium">Apellidos</p>
+                    <p class="text-gray-800 font-semibold">{{ user.apellidos }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 font-medium">Fecha de Nacimiento</p>
+                    <p class="text-gray-800 font-semibold">{{ user.fecha_nacimiento|date:"d/m/Y" }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información de Contacto -->
+        <div class="glass-effect rounded-2xl p-6 card-hover">
+            <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+                <span class="text-2xl mr-2">📞</span> Información de Contacto
+            </h4>
+            <div class="space-y-4">
+                <div class="border-b border-gray-200 pb-3">
+                    <p class="text-sm text-gray-500 font-medium">Correo Electrónico</p>
+                    <p class="text-gray-800 font-semibold">{{ user.email }}</p>
+                </div>
+                <div class="border-b border-gray-200 pb-3">
+                    <p class="text-sm text-gray-500 font-medium">Teléfono</p>
+                    <p class="text-gray-800 font-semibold">{{ user.telefono }}</p>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-500 font-medium">Dirección</p>
+                    <p class="text-gray-800 font-semibold">{{ user.direccion }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Información de la Cuenta -->
+    <div class="glass-effect rounded-2xl p-6 card-hover">
+        <h4 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+            <span class="text-2xl mr-2">⚙️</span> Información de la Cuenta
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="text-center p-4 bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl">
+                <p class="text-sm text-gray-600 font-medium mb-2">Nombre de Usuario</p>
+                <p class="text-lg font-bold text-green-700">{{ user.username }}</p>
+            </div>
+            <div class="text-center p-4 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl">
+                <p class="text-sm text-gray-600 font-medium mb-2">Fecha de Registro</p>
+                <p class="text-lg font-bold text-blue-700">{{ user.date_joined|date:"d/m/Y" }}</p>
+            </div>
+            <div class="text-center p-4 bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl">
+                <p class="text-sm text-gray-600 font-medium mb-2">Último Acceso</p>
+                <p class="text-lg font-bold text-purple-700">{{ user.last_login|date:"d/m/Y H:i" }}</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón de Editar Perfil -->
+    <div class="text-center">
+        <a href="{% url 'editar_perfil' %}" class="btn-primary inline-flex items-center px-8 py-3 rounded-2xl text-white font-semibold text-sm shadow-lg">
+            ✏️ Editar Mi Perfil
+        </a>
+    </div>
+</div>
+{% endblock %}

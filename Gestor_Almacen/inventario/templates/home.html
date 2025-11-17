@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Sistema de Inventario{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-[#a8e6cf] via-[#dcedc1] to-[#ffd3b6] py-8 px-4">
+    <div class="max-w-7xl mx-auto">
+        <!-- Bienvenida -->
+        <div class="glass-effect rounded-3xl p-8 mb-8 animate-fadeIn">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2">
+                ¡Bienvenido de nuevo, {{ user.get_full_name }}! 👋
+            </h1>
+            <p class="text-gray-600 text-lg">
+                Aquí tienes un resumen completo de tu inventario
+            </p>
+        </div>
+
+        <!-- Tarjetas de Estadísticas -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <!-- Total Artículos -->
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform duration-300 animate-slideDown" style="animation-delay: 0.1s">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Total Artículos</p>
+                        <h3 class="text-3xl font-bold text-[#4CAF50]">{{ total_articulos }}</h3>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#4CAF50] to-[#8BC34A] p-4 rounded-2xl">
+                        <span class="text-3xl">📦</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Categorías -->
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform duration-300 animate-slideDown" style="animation-delay: 0.2s">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Categorías</p>
+                        <h3 class="text-3xl font-bold text-[#2196F3]">{{ total_categorias }}</h3>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#2196F3] to-[#03A9F4] p-4 rounded-2xl">
+                        <span class="text-3xl">🏷️</span>
+                    </div>
+                </div>
+            </div>
+            
+
+            <!-- Total Proveedores -->
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform duration-300 animate-slideDown" style="animation-delay: 0.3s">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Proveedores</p>
+                        <h3 class="text-3xl font-bold text-[#FF9800]">{{ total_proveedores }}</h3>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#FF9800] to-[#FFC107] p-4 rounded-2xl">
+                        <span class="text-3xl">🏢</span>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Stock Total -->
+            <div class="glass-effect rounded-2xl p-6 hover:scale-105 transition-transform duration-300 animate-slideDown" style="animation-delay: 0.4s">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-gray-600 text-sm font-medium mb-1">Stock Total</p>
+                        <h3 class="text-3xl font-bold text-[#9C27B0]">{{ total_stock }}</h3>
+                    </div>
+                    <div class="bg-gradient-to-br from-[#9C27B0] to-[#BA68C8] p-4 rounded-2xl">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alertas de Bajo Stock -->
+        {% if articulos_bajo_stock > 0 %}
+        <div class="glass-effect rounded-2xl p-6 mb-8 bg-gradient-to-r from-[#ffccbc] to-[#ffe0b2] border-l-4 border-[#FF5722] animate-pulse">
+            <div class="flex items-center">
+                <span class="text-4xl mr-4">⚠️</span>
+                <div>
+                    <h4 class="text-xl font-bold text-gray-800 mb-1">Alerta de Stock Bajo</h4>
+                    <p class="text-gray-700">Tienes <span class="font-bold text-[#FF5722]">{{ articulos_bajo_stock }}</span> artículo(s) con menos de 10 unidades en stock.</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Módulos de Acceso Rápido -->
+            <div class="glass-effect rounded-3xl p-8 animate-fadeIn">
+                <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                    <span class="mr-3">🚀</span> Módulos del Sistema
+                </h2>
+                <div class="space-y-4">
+                    <!-- Módulo Artículos -->
+                    <a href="{% url 'inventario:articulo_list' %}" 
+                       class="block bg-gradient-to-r from-[#c8f0e3] to-[#b8e6d5] rounded-2xl p-5 hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-xl mr-4">
+                                <span class="text-3xl">📦</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Gestión de Artículos</h3>
+                                <p class="text-gray-600 text-sm">Ver, crear y administrar productos</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Módulo Categorías -->
+                    <a href="{% url 'inventario:categoria_list' %}" 
+                       class="block bg-gradient-to-r from-[#dcedc1] to-[#ffd3b6] rounded-2xl p-5 hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-xl mr-4">
+                                <span class="text-3xl">🏷️</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Gestión de Categorías</h3>
+                                <p class="text-gray-600 text-sm">Organizar tipos de productos</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+
+                    <!-- Módulo Proveedores -->
+                    <a href="{% url 'inventario:proveedor_list' %}" 
+                       class="block bg-gradient-to-r from-[#ffccbc] to-[#ffe0b2] rounded-2xl p-5 hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-xl mr-4">
+                                <span class="text-3xl">🏢</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Gestión de Proveedores</h3>
+                                <p class="text-gray-600 text-sm">Administrar contactos comerciales</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Módulo Movimientos de Stock -->
+                    <a href="{% url 'inventario:movimiento_list' %}" 
+                       class="block bg-gradient-to-r from-[#b3e5fc] to-[#b2dfdb] rounded-2xl p-5 hover:scale-105 transition-all duration-300 hover:shadow-xl">
+                        <div class="flex items-center">
+                            <div class="bg-white p-3 rounded-xl mr-4">
+                                <span class="text-3xl">🔁</span>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-gray-800">Movimientos de Stock</h3>
+                                <p class="text-gray-600 text-sm">Entradas, salidas e historial de inventario</p>
+                            </div>
+                        </div>
+                    </a>
+                    
+
+                </div>
+            </div>
+            
+                                
+
+            <!-- Actividad Reciente y Estadísticas -->
+            <div class="space-y-8">
+                <!-- Últimos Artículos Agregados -->
+                <div class="glass-effect rounded-3xl p-8 animate-fadeIn">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="mr-3">⏰</span> Artículos Recientes
+                    </h2>
+                    {% if ultimos_articulos %}
+                    <div class="space-y-3">
+                        {% for articulo in ultimos_articulos %}
+                        <div class="bg-white bg-opacity-50 rounded-xl p-4 hover:bg-opacity-70 transition-all">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">{{ articulo.nombre }}</h4>
+                                    <p class="text-sm text-gray-600">Código: {{ articulo.codigo }}</p>
+                                </div>
+                                <div class="text-right">
+                                    <span class="text-lg font-bold text-[#4CAF50]">{{ articulo.stock }}</span>
+                                    <p class="text-xs text-gray-600">unidades</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-gray-600 text-center py-8">No hay artículos registrados aún</p>
+                    {% endif %}
+                </div>
+
+                <!-- Categorías Populares -->
+                <div class="glass-effect rounded-3xl p-8 animate-fadeIn">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                        <span class="mr-3">🔥</span> Categorías Populares
+                    </h2>
+                    {% if categorias_populares %}
+                    <div class="space-y-3">
+                        {% for categoria in categorias_populares %}
+                        <div class="bg-white bg-opacity-50 rounded-xl p-4">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <h4 class="font-bold text-gray-800">{{ categoria.nombre }}</h4>
+                                    <p class="text-sm text-gray-600">{{ categoria.descripcion|truncatewords:5 }}</p>
+                                </div>
+                                <div class="bg-gradient-to-br from-[#2196F3] to-[#03A9F4] text-white font-bold text-lg px-4 py-2 rounded-xl">
+                                    {{ categoria.total_articulos }}
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p class="text-gray-600 text-center py-8">No hay categorías registradas aún</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

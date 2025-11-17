@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-8 rounded-xl shadow-2xl border-t-4 border-red-500">
+    <h2 class="text-xl font-semibold text-gray-800 mb-4">Confirmar eliminación</h2>
+
+    <p class="mb-4 text-gray-700">
+        Vas a eliminar el movimiento:
+    </p>
+
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+        <p class="text-sm text-red-700">
+            <span class="font-semibold">Artículo:</span>
+            {{ movimiento.articulo.codigo }} - {{ movimiento.articulo.nombre }}
+        </p>
+        <p class="text-sm text-red-700">
+            <span class="font-semibold">Tipo:</span> {{ movimiento.get_tipo_movimiento_display }}
+        </p>
+        <p class="text-sm text-red-700">
+            <span class="font-semibold">Cantidad:</span> {{ movimiento.cantidad }}
+        </p>
+        <p class="text-xs text-red-600 mt-2">
+            Al eliminar este movimiento, el stock del artículo será ajustado automáticamente.
+        </p>
+    </div>
+
+    <form method="post" class="flex justify-end space-x-3">
+        {% csrf_token %}
+
+        <a href="{% url 'inventario:movimiento_list' %}"
+           class="px-4 py-2 text-sm rounded-lg bg-gray-200 hover:bg-gray-300 text-gray-700">
+            Cancelar
+        </a>
+
+        <button type="submit"
+                class="px-4 py-2 text-sm rounded-lg bg-red-600 hover:bg-red-700 text-white shadow">
+            Sí, eliminar movimiento
+        </button>
+    </form>
+</div>
+{% endblock %}

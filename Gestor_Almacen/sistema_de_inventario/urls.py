@@ -1,0 +1,29 @@
+"""
+URL configuration for sistema_de_inventario project.
+
+The `urlpatterns` list routes URLs to views. For more information please see:
+    https://docs.djangoproject.com/en/5.1/topics/http/urls/
+Examples:
+Function views
+    1. Add an import:  from my_app import views
+    2. Add a URL to urlpatterns:  path('', views.home, name='home')
+Class-based views
+    1. Add an import:  from other_app.views import Home
+    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
+Including another URLconf
+    1. Import the include() function: from django.urls import include, path
+    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
+"""
+from django.contrib import admin
+from django.urls import path, include
+from inventario.views import register, perfil_usuario, editar_perfil, home
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', home, name='home'),  # Página principal/Dashboard
+    path('inventario/', include('inventario.urls')),  # Incluye las URLs de la app inventario
+    path('accounts/', include('django.contrib.auth.urls')),  # URLs de autenticación
+    path('register/', register, name='register'),  # URL para registro de usuarios
+    path('perfil/', perfil_usuario, name='perfil'),  # URL para ver perfil
+    path('perfil/editar/', editar_perfil, name='editar_perfil'),  # URL para editar perfil
+]

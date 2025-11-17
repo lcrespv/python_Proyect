@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Artículo{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gradient-to-br from-[#ffccbc] via-[#ffe0b2] to-[#ffd3b6] py-12 px-4 flex items-center justify-center">
+    <div class="max-w-2xl w-full">
+        <!-- Tarjeta de Confirmación -->
+        <div class="glass-effect rounded-3xl p-8 shadow-2xl animate-fadeIn">
+            <!-- Icono de Advertencia -->
+            <div class="flex justify-center mb-6">
+                <div class="bg-gradient-to-br from-red-500 to-red-600 w-20 h-20 rounded-full flex items-center justify-center animate-pulse shadow-2xl">
+                    <svg class="w-12 h-12 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <h3 class="text-3xl font-bold text-gray-800 mb-4 text-center">⚠️ Confirmar Eliminación</h3>
+
+            <p class="text-gray-700 text-center mb-6 text-lg">
+                Estás a punto de <span class="font-bold text-red-600">eliminar permanentemente</span> el siguiente artículo:
+            </p>
+
+            <!-- Información del Artículo -->
+            <div class="bg-gradient-to-r from-red-50 to-orange-50 p-6 rounded-2xl border-2 border-red-300 mb-8 shadow-lg">
+                <div class="flex items-center mb-4">
+                    <span class="text-4xl mr-4">📦</span>
+                    <div class="flex-1">
+                        <p class="font-bold text-red-800 text-2xl mb-1">{{ articulo.nombre }}</p>
+                        <p class="text-sm text-red-600">Código: <span class="font-mono font-bold">{{ articulo.codigo|default:"N/A" }}</span></p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 mt-4 pt-4 border-t border-red-200">
+                    <div>
+                        <p class="text-xs text-red-600 mb-1">Stock Actual</p>
+                        <p class="text-lg font-bold text-red-700">{{ articulo.stock }} unidades</p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-red-600 mb-1">Precio Venta</p>
+                        <p class="text-lg font-bold text-red-700">${{ articulo.precio_venta|floatformat:2 }}</p>
+                    </div>
+                </div>
+                <div class="bg-red-100 p-3 rounded-xl mt-4 border border-red-300">
+                    <p class="text-sm text-red-800 font-semibold text-center">
+                        ⚠️ Esta acción no se puede deshacer
+                    </p>
+                </div>
+            </div>
+
+            <!-- Formulario de Confirmación -->
+            <form method="post" class="flex justify-center space-x-4">
+                {% csrf_token %}
+                <!-- Botón Cancelar -->
+                <a href="{% url 'inventario:articulo_list' %}" 
+                   class="px-8 py-3 rounded-xl border-2 border-gray-300 text-gray-700 font-bold hover:bg-gray-100 transition-all duration-200 flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                    <span>Cancelar</span>
+                </a>
+                <!-- Botón Eliminar -->
+                <button type="submit" 
+                        class="btn-danger px-8 py-3 rounded-xl text-white font-bold hover:scale-105 transition-all duration-200 flex items-center space-x-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                    <span>Sí, Eliminar</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
